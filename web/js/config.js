@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
  * 实习雷达 · 运行配置
  *
  * REMOTE_BASE：云端数据目录地址（末尾不要带斜杠）
@@ -31,9 +31,9 @@
  *   更安全的做法是自建一个小代理，把 token 放在服务端（见 README）。
  * ============================================================ */
 window.APP_CONFIG = {
-  REMOTE_BASE: '',
+  REMOTE_BASE: 'https://raw.githubusercontent.com/GaoBW123/job-radar/main/web/data',
   // 备用数据源，主地址失败时按顺序重试（可以填自己的服务器）
-  REMOTE_MIRRORS: [],
+  REMOTE_MIRRORS: ['https://cdn.jsdelivr.net/gh/GaoBW123/job-radar@main/web/data'],
   AUTO_REFRESH_MINUTES: 10,
   REFRESH_API: '',
 
@@ -47,7 +47,6 @@ window.APP_CONFIG = {
     pushVariable: 'PUSH_ENABLED',   // 对应仓库里的 Actions Variable 名
   },
 };
-
 
 
 

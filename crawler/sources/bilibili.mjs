@@ -5,7 +5,7 @@ export const meta = { id: 'bilibili', name: '哔哩哔哩', color: '#00A1D6' }
 
 const BASE = 'https://jobs.bilibili.com'
 const REFERER = `${BASE}/campus/positions?code=13,01&practiceTypes=1&type=0`
-const PAGE_SIZE = 50
+const PAGE_SIZE = 200
 
 // 对应官网：?code=13,01&practiceTypes=1&type=0
 //   postCode 13/01 = 技术 + AI

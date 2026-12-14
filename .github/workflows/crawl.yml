@@ -27,10 +27,6 @@ jobs:
           # 这里改为开跑时再取默认分支最新提交，避免拿着旧数据去 push
           ref: ${{ github.event.repository.default_branch }}
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
       # ── 1. 查询 ───────────────────────────────────────────────
       - name: 抓取岗位
         env:

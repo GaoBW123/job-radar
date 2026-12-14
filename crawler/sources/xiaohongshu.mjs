@@ -5,7 +5,7 @@ export const meta = { id: 'xiaohongshu', name: '小红书', color: '#FF2442' }
 
 const BASE = 'https://job.xiaohongshu.com'
 const REFERER = `${BASE}/campus/intern?positionName=&jobProjects=madang_trainee%2Cother_project&jobTypes=tech`
-const PAGE_SIZE = 50
+const PAGE_SIZE = 100
 
 // 对应官网：/campus/intern?...&jobTypes=tech
 //   recruitType 'intern' = 实习

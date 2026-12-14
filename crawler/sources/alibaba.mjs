@@ -6,7 +6,7 @@ export const meta = { id: 'alibaba', name: '阿里巴巴', color: '#FF6A00' }
 // 实习岗在校园站 campus-talent.alibaba.com，不在 talent.alibaba.com
 const BASE = 'https://campus-talent.alibaba.com'
 const BATCH_ID = 100000560002
-const PAGE_SIZE = 100
+const PAGE_SIZE = 500
 
 // 对应官网：/campus/position?batchId=100000560002&filterParams={"category":["11","28","27"]}
 //   11 技术类 / 28 大模型应用 / 27 AI infra

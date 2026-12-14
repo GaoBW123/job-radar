@@ -6,7 +6,8 @@ name: crawl-and-notify
 #   3. 提交   —— 永远执行（即使推送挂了，数据也要更新）
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # 避开 :00 / :15 / :30 / :45 的高峰，GitHub 的 cron 在整点附近容易被延迟甚至丢槽
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch: {}
 
 permissions:
@@ -58,3 +59,16 @@ jobs:
             git commit -m "data: $(date -u +%FT%TZ)"
             git push
           fi
+
+      # ── 4. 刷新 jsDelivr 缓存（备用数据源，国内访问比 raw 稳） ──
+      # @main 默认缓存 12 小时，不主动清的话 App 会一直读到旧数据
+      - name: 刷新 jsDelivr 缓存
+        if: always()
+        run: |
+          for f in meta.json jobs.json; do
+            if curl -fsS --max-time 20 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/web/data/$f" >/dev/null; then
+              echo "✓ purge $f"
+            else
+              echo "✗ purge $f（忽略，不影响数据提交）"
+            fi
+          done

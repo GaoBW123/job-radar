@@ -249,11 +249,20 @@
     return out;
   }
 
-  function getJson(base, name) {
-    return fetch(base + '/' + name + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
-      if (!r.ok) throw new Error(name + ' HTTP ' + r.status);
-      return r.json();
-    });
+  // 带超时的 JSON 请求：raw 在部分网络下会一直挂着，不设超时会把同步和刷新都卡死
+  function getJson(base, name, timeoutMs) {
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 20000) : null;
+    function done() { if (timer) { clearTimeout(timer); timer = null; } }
+    return fetch(base + '/' + name + '?t=' + Date.now(), {
+      cache: 'no-store',
+      signal: ctrl ? ctrl.signal : undefined,
+    })
+      .then(function (r) {
+        if (!r.ok) throw new Error(name + ' HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (j) { done(); return j; }, function (e) { done(); throw e; });
   }
 
   function fetchRemote() {
@@ -411,20 +420,34 @@
   }
 
   // 数据文件里的 generatedAt 变了，说明 Actions 已经跑完并提交
+  // 主源和镜像一起查：raw 有约 5 分钟 CDN 缓存，jsDelivr 由 workflow 主动清缓存
   function waitForFreshData(prevGen, timeoutMs) {
     var deadline = Date.now() + (timeoutMs || 150000);
     return new Promise(function (resolve, reject) {
       (function tick() {
         if (Date.now() > deadline) {
-          reject(new Error('等待超时，任务可能还在排队'));
+          reject(new Error('150 秒内没等到新数据，可能还在排队或数据源有缓存'));
           return;
         }
-        getJson(state.sourceBase || REMOTE_BASE, 'meta.json')
-          .then(function (m) {
-            if (m && m.generatedAt && m.generatedAt !== prevGen) resolve(m);
-            else setTimeout(tick, 4000);
-          })
-          .catch(function () { setTimeout(tick, 4000); });
+        var bases = remoteBases();
+        var pending = bases.length;
+        var settled = false;
+        bases.forEach(function (base) {
+          getJson(base, 'meta.json', 8000)
+            .then(function (m) {
+              if (settled) return;
+              if (m && m.generatedAt && m.generatedAt !== prevGen) {
+                settled = true;
+                resolve(m);
+              }
+            })
+            .catch(function () {})
+            .then(function () {
+              pending -= 1;
+              if (!settled && pending === 0) setTimeout(tick, 4000);
+            });
+        });
+        if (!pending) setTimeout(tick, 4000);
       })();
     });
   }
@@ -500,9 +523,10 @@
     // 0) 配了 GitHub 触发：让 Actions 立刻跑一次，再等数据更新
     if (GH_ON && REMOTE_BASE) {
       var prevGen = state.meta.generatedAt;
+      var dispatched = false;
       toast('已请求 GitHub 执行，通常 30~90 秒…', 150000);
       triggerGitHub()
-        .then(function () { return waitForFreshData(prevGen, 150000); })
+        .then(function () { dispatched = true; return waitForFreshData(prevGen, 150000); })
         .then(fetchRemote)
         .then(function (data) {
           state.remote = true;
@@ -511,7 +535,7 @@
         })
         .catch(function (e) {
           console.warn('[github] ' + e.message);
-          finish('触发失败：' + e.message, 4000);
+          finish((dispatched ? '已触发 GitHub，但' : '触发失败：') + e.message, 4000);
         });
       return;
     }

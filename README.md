@@ -129,7 +129,7 @@ INTERVAL_MINUTES=30 node scripts/watch.mjs
 
 1. 把整个项目推到 GitHub 仓库
 2. Settings → Secrets and variables → Actions → 新建 Secrets，名字和 `.env.example` 里一致
-3. `.github/workflows/crawl.yml` 已配好 `*/15 * * * *`，推上去自动开始
+3. `.github/workflows/crawl.yml` 已配好 `7,22,37,52 * * * *`（每 15 分钟，错开整点高峰），推上去自动开始
 4. 也可手动触发：Actions → crawl-and-notify → Run workflow
 
 它每轮会把 `data/` 和 `web/data/` 提交回仓库，前端数据也跟着更新。

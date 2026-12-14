@@ -1,0 +1,60 @@
+name: crawl-and-notify
+
+# 每 15 分钟查一次：
+#   1. 抓取   —— 永远执行
+#   2. 推送   —— 受 PUSH_ENABLED 开关控制，失败也不影响后续
+#   3. 提交   —— 永远执行（即使推送挂了，数据也要更新）
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # ── 1. 查询 ───────────────────────────────────────────────
+      - name: 抓取岗位
+        env:
+          MAX_AGE_DAYS: '30'
+        run: node crawler/index.mjs
+
+      # ── 2. 推送（可开关，且失败不阻塞） ───────────────────────
+      - name: 推送新岗位
+        if: vars.PUSH_ENABLED != 'false'
+        continue-on-error: true
+        env:
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
+          WECHAT_WEBHOOK: ${{ secrets.WECHAT_WEBHOOK }}
+          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          BARK_URL: ${{ secrets.BARK_URL }}
+        run: node crawler/notify.mjs
+
+      # ── 3. 提交（always，保证数据一定更新） ───────────────────
+      - name: 提交数据
+        if: always()
+        run: |
+          git config user.name  "job-radar-bot"
+          git config user.email "job-radar-bot@users.noreply.github.com"
+          git add data web/data
+          if git diff --cached --quiet; then
+            echo "数据没有变化"
+          else
+            git commit -m "data: $(date -u +%FT%TZ)"
+            git push
+          fi

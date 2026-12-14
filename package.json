@@ -1,0 +1,17 @@
+{
+  "name": "job-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "大厂日常实习技术岗聚合 + 推送",
+  "scripts": {
+    "crawl": "node crawler/index.mjs",
+    "crawl:all": "node crawler/index.mjs meituan netease bilibili kuaishou baidu xiaohongshu didi alibaba",
+    "watch": "node scripts/watch.mjs",
+    "notify:test": "node crawler/notify.mjs --test",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

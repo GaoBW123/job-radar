@@ -1,0 +1,17 @@
+# 依赖与本地产物
+node_modules/
+
+# 调试用
+.chrome-profile/
+probe/out/
+*.log
+*.log.err
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/

@@ -454,8 +454,22 @@
     });
   }
 
+  // 按主源 → 备用的顺序取 meta：主源（jsDelivr）正常时不用去等 raw 的超时
+  function fetchMeta() {
+    var bases = remoteBases();
+    var i = 0;
+    function next() {
+      if (i >= bases.length) return Promise.reject(new Error('所有数据源都不可用'));
+      var base = bases[i++];
+      return getJson(base, 'meta.json', 6000).catch(function (e) {
+        console.warn('[wait] ' + base + ' 失败(' + e.message + ')，换下一个');
+        return next();
+      });
+    }
+    return next();
+  }
+
   // 数据文件里的 generatedAt 变了，说明 Actions 已经跑完并提交
-  // 主源和镜像一起查：raw 有约 5 分钟 CDN 缓存，jsDelivr 由 workflow 主动清缓存
   function waitForFreshData(prevGen, timeoutMs) {
     var deadline = Date.now() + (timeoutMs || 150000);
     return new Promise(function (resolve, reject) {
@@ -464,25 +478,12 @@
           reject(new Error('150 秒内没等到新数据，可能还在排队或数据源有缓存'));
           return;
         }
-        var bases = remoteBases();
-        var pending = bases.length;
-        var settled = false;
-        bases.forEach(function (base) {
-          getJson(base, 'meta.json', 8000)
-            .then(function (m) {
-              if (settled) return;
-              if (m && m.generatedAt && m.generatedAt !== prevGen) {
-                settled = true;
-                resolve(m);
-              }
-            })
-            .catch(function () {})
-            .then(function () {
-              pending -= 1;
-              if (!settled && pending === 0) setTimeout(tick, 4000);
-            });
-        });
-        if (!pending) setTimeout(tick, 4000);
+        fetchMeta()
+          .then(function (m) {
+            if (m && m.generatedAt && m.generatedAt !== prevGen) { resolve(m); return; }
+            setTimeout(tick, 2500);
+          })
+          .catch(function () { setTimeout(tick, 4000); });
       })();
     });
   }

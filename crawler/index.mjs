@@ -47,29 +47,34 @@ function toNormalized(r, src) {
   }
 }
 
-for (const id of wanted) {
-  let mod
-  try {
-    mod = await import(`./sources/${id}.mjs`)
-  } catch (e) {
-    console.error(`  ✗ ${id} 加载失败: ${e.message}`)
-    report.push({ id, ok: false, error: 'module load: ' + e.message })
-    continue
-  }
-  const t0 = Date.now()
-  try {
-    const rows = await mod.fetchAll()
-    const jobs = rows.map((r) => toNormalized(r, mod.meta))
-    all.push(...jobs)
-    const tech = jobs.filter((j) => j.category === 'tech').length
-    report.push({ id, ok: true, name: mod.meta.name, total: jobs.length, tech, ms: Date.now() - t0 })
-    console.log(
-      `  ✓ ${mod.meta.name} 抓到 ${String(jobs.length).padStart(4)} 条，技术岗 ${String(tech).padStart(4)} 条 (${Date.now() - t0}ms)`,
-    )
-  } catch (e) {
-    report.push({ id, ok: false, error: e.message })
-    console.error(`  ✗ ${id} 失败: ${e.message}`)
-  }
+// 各来源之间并行抓取（不同公司站点互不影响），每个来源内部仍逐页 polite 限速
+const results = await Promise.all(
+  wanted.map(async (id) => {
+    let mod
+    try {
+      mod = await import(`./sources/${id}.mjs`)
+    } catch (e) {
+      console.error(`  ✗ ${id} 加载失败: ${e.message}`)
+      return { report: { id, ok: false, error: 'module load: ' + e.message }, jobs: [] }
+    }
+    const t0 = Date.now()
+    try {
+      const rows = await mod.fetchAll()
+      const jobs = rows.map((r) => toNormalized(r, mod.meta))
+      const tech = jobs.filter((j) => j.category === 'tech').length
+      console.log(
+        `  ✓ ${mod.meta.name} 抓到 ${String(jobs.length).padStart(4)} 条，技术岗 ${String(tech).padStart(4)} 条 (${Date.now() - t0}ms)`,
+      )
+      return { report: { id, ok: true, name: mod.meta.name, total: jobs.length, tech, ms: Date.now() - t0 }, jobs }
+    } catch (e) {
+      console.error(`  ✗ ${id} 失败: ${e.message}`)
+      return { report: { id, ok: false, error: e.message }, jobs: [] }
+    }
+  }),
+)
+for (const r of results) {
+  report.push(r.report)
+  all.push(...r.jobs)
 }
 
 // 本轮成功抓取的来源：这些来源以本次结果为准（没抓到的视为已下架）

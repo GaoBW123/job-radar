@@ -22,6 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 默认检出「触发时」的 SHA；并发排队后真正开跑时，远端可能已经有了新提交
+          # 这里改为开跑时再取默认分支最新提交，避免拿着旧数据去 push
+          ref: ${{ github.event.repository.default_branch }}
 
       - uses: actions/setup-node@v4
         with:
@@ -55,10 +59,21 @@ jobs:
           git add data web/data
           if git diff --cached --quiet; then
             echo "数据没有变化"
-          else
-            git commit -m "data: $(date -u +%FT%TZ)"
-            git push
+            exit 0
           fi
+          git commit -m "data: $(date -u +%FT%TZ)"
+          # 推送前先 rebase 到最新 main；如果这期间又有人/其他任务推送，重试几次
+          for i in 1 2 3; do
+            git pull --rebase origin main || { echo "rebase 冲突，本轮数据未提交"; exit 1; }
+            if git push origin HEAD:main; then
+              echo "数据已推送"
+              exit 0
+            fi
+            echo "push 被拒，5 秒后重试 ($i/3)"
+            sleep 5
+          done
+          echo "重试 3 次仍失败"
+          exit 1
 
       # ── 4. 刷新 jsDelivr 缓存（备用数据源，国内访问比 raw 稳） ──
       # @main 默认缓存 12 小时，不主动清的话 App 会一直读到旧数据

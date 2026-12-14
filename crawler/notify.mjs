@@ -89,6 +89,41 @@ export function pushEnabled() {
   return String(process.env.PUSH_ENABLED || '').toLowerCase() !== 'false'
 }
 
+/**
+ * 不同通道的"成功"响应长得不一样，统一在这里判定。
+ * 只看 HTTP 200 不够：企业微信 / 钉钉 / PushPlus 出错时也返回 200。
+ */
+function isSuccess(name, r) {
+  if (!r.ok) return false
+  const t = r.text
+  switch (name) {
+    case '飞书': return /"(?:StatusCode|code)"\s*:\s*0\b/.test(t)
+    case '钉钉':
+    case '企业微信': return /"errcode"\s*:\s*0\b/.test(t)
+    case 'Server酱': return /"code"\s*:\s*0\b/.test(t)
+    case 'PushPlus': return /"code"\s*:\s*200\b/.test(t)
+    // Bark 成功返回 {"code":200,...}；个别版本只回纯文本
+    case 'Bark': return !/"code"\s*:\s*\d/.test(t) || /"code"\s*:\s*200\b/.test(t)
+    default: return true
+  }
+}
+
+/** 按 UTF-8 字节截断，避免超过企业微信 markdown 的 4096 字节上限 */
+function truncateBytes(str, maxBytes) {
+  if (Buffer.byteLength(str, 'utf8') <= maxBytes) return str
+  const tail = '\n…（内容过长已截断，完整列表去 App 看）'
+  const budget = maxBytes - Buffer.byteLength(tail, 'utf8')
+  const out = []
+  let used = 0
+  for (const line of str.split('\n')) {
+    const add = Buffer.byteLength(line, 'utf8') + (out.length ? 1 : 0)
+    if (used + add > budget) break
+    out.push(line)
+    used += add
+  }
+  return out.join('\n') + tail
+}
+
 export async function sendAll(jobs, meta = {}, options = {}) {
   if (!options.force && !pushEnabled()) {
     console.log('  [notify] 推送开关已关闭（PUSH_ENABLED=false），跳过')
@@ -114,7 +149,7 @@ export async function sendAll(jobs, meta = {}, options = {}) {
     tasks.push(['钉钉', () => post(process.env.DINGTALK_WEBHOOK, { msgtype: 'markdown', markdown: { title, text: md } })])
   }
   if (process.env.WECHAT_WEBHOOK) {
-    tasks.push(['企业微信', () => post(process.env.WECHAT_WEBHOOK, { msgtype: 'markdown', markdown: { content: md } })])
+    tasks.push(['企业微信', () => post(process.env.WECHAT_WEBHOOK, { msgtype: 'markdown', markdown: { content: truncateBytes(md, 4000) } })])
   }
   if (process.env.SERVERCHAN_KEY) {
     const body = new URLSearchParams({ title, desp: md }).toString()
@@ -134,7 +169,7 @@ export async function sendAll(jobs, meta = {}, options = {}) {
   for (const [name, fn] of tasks) {
     try {
       const r = await fn()
-      const ok = r.ok && !/"code":(?!0)\d/.test(r.text)
+      const ok = isSuccess(name, r)
       results.push({ name, ok, detail: r.text.slice(0, 80) })
       console.log(`  [notify] ${name} ${ok ? '✓' : '✗'} ${r.status} ${r.text.slice(0, 60)}`)
     } catch (e) {

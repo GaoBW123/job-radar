@@ -9,6 +9,7 @@
   var PAGE_SIZE = 30;
   var FAV_KEY = 'jobradar.fav.v1';
   var FILTER_KEY = 'jobradar.filter.v1';
+  var CLOUD_CACHE_KEY = 'jobradar.cloud.v1';
 
   // ---------- 运行配置 ----------
   var CFG = window.APP_CONFIG || {};
@@ -88,6 +89,7 @@
     all: [],
     meta: {},
     remote: false,
+    cached: false,
     sourceBase: '',
     tab: 'list',
     q: '',
@@ -132,6 +134,30 @@
 
   function saveFilter() {
     try { localStorage.setItem(FILTER_KEY, JSON.stringify(state.filters)); } catch (e) {}
+  }
+
+  // 上次成功同步到云端的完整数据：重进 App 时先显示它，再后台刷新
+  function loadCloudCache() {
+    try {
+      var raw = localStorage.getItem(CLOUD_CACHE_KEY);
+      if (!raw) return null;
+      var c = JSON.parse(raw);
+      if (c && Array.isArray(c.jobs) && c.jobs.length) return c;
+    } catch (e) {}
+    return null;
+  }
+
+  function saveCloudCache(data) {
+    if (!data || !data.jobs || !data.jobs.length || !data.meta || !data.meta.generatedAt) return;
+    try {
+      localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify({
+        savedAt: Date.now(),
+        meta: data.meta,
+        jobs: data.jobs
+      }));
+    } catch (e) {
+      console.warn('[cache] ' + e.message);
+    }
   }
 
   function timeAgo(iso) {
@@ -192,6 +218,14 @@
 
   // ---------- 数据加载 ----------
   function load(reset) {
+    var cached = loadCloudCache();
+    var bundledGen = (window.__META__ && window.__META__.generatedAt) || '';
+    if (cached && cached.meta && cached.meta.generatedAt && cached.meta.generatedAt > bundledGen) {
+      state.all = cached.jobs;
+      state.meta = cached.meta;
+      state.cached = true;
+      return done();
+    }
     if (window.__JOBS__ && window.__JOBS__.length) {
       state.all = window.__JOBS__;
       state.meta = window.__META__ || {};
@@ -282,6 +316,7 @@
           lastSyncAt = Date.now();
           state.sourceBase = base;
           if (idx > 1) console.info('[sync] 用了备用源:', base);
+          saveCloudCache({ jobs: res[0], meta: res[1] });
           return { jobs: res[0], meta: res[1] };
         })
         .catch(function (e) {
@@ -531,7 +566,7 @@
         .then(function (data) {
           state.remote = true;
           var added = applyFetched(data, before);
-          finish(added > 0 ? '发现 ' + added + ' 个新岗位' : '跑完了，暂无新岗位', 2600);
+          finish(added > 0 ? '发现 ' + added + ' 个新岗位' : '已是最新 · 共 ' + state.all.length + ' 个岗位', 2600);
         })
         .catch(function (e) {
           console.warn('[github] ' + e.message);
@@ -675,7 +710,7 @@
             '<h3 class="job-card__title">' + esc(j.title) + '</h3>' +
             '<div class="job-card__tags">' +
               '<span class="tag tag--dir">' + esc(dir) + '</span>' +
-              (isNew(j) ? '<span class="tag tag--new">新</span>' : '') +
+              (isNew(j) ? '<span class="tag tag--new">' + (j.timeKind === 'update' ? '更新' : '新') + '</span>' : '') +
               '<span class="tag">' + esc(j.company) + '</span>' +
               (j.dept ? '<span class="tag">' + esc(String(j.dept).slice(0, 12)) + '</span>' : '') +
             '</div>' +
@@ -714,13 +749,13 @@
         '<div class="detail__company">' +
           '<div class="logo" style="background:' + color + ';width:30px;height:30px;border-radius:9px;font-size:13px">' + esc(short) + '</div>' +
           '<span class="detail__companyName">' + esc(j.company) + '</span>' +
-          (isNew(j) ? '<span class="tag tag--new">新发布</span>' : '') +
+          (isNew(j) ? '<span class="tag tag--new">' + (j.timeKind === 'update' ? '最近更新' : '新发布') + '</span>' : '') +
         '</div>' +
         '<h2 class="detail__title">' + esc(j.title) + '</h2>' +
         '<div class="detail__grid">' +
           '<div><div class="detail__k">工作城市</div><div class="detail__v">' + esc(j.cities.length ? j.cities.join(' / ') : '未标注') + '</div></div>' +
           '<div><div class="detail__k">岗位方向</div><div class="detail__v">' + esc(dir) + '</div></div>' +
-          '<div><div class="detail__k">发布时间</div><div class="detail__v">' + esc(fmtDate(j.publishTime)) + ' · ' + esc(timeAgo(j.publishTime)) + '</div></div>' +
+          '<div><div class="detail__k">' + (j.timeKind === 'update' ? '最近更新' : '发布时间') + '</div><div class="detail__v">' + esc(fmtDate(j.publishTime)) + ' · ' + esc(timeAgo(j.publishTime)) + '</div></div>' +
           '<div><div class="detail__k">首次发现</div><div class="detail__v">' + esc(fmtDate(j.firstSeenAt)) + ' · ' + esc(timeAgo(j.firstSeenAt)) + '</div></div>' +
           (j.dept ? '<div><div class="detail__k">所属部门</div><div class="detail__v">' + esc(j.dept) + '</div></div>' : '') +
           '<div><div class="detail__k">岗位性质</div><div class="detail__v">' + (j.nature === 'summer' ? '暑期实习' : '日常实习') + '</div></div>' +
@@ -822,7 +857,7 @@
       return opt('direction', d, DIRECTIONS[d], draft.directions.indexOf(d) !== -1);
     }).join(''));
 
-    html += group('发布时间', TIME_OPTS.map(function (t) {
+    html += group('时间', TIME_OPTS.map(function (t) {
       return opt('time', t.k, t.label, draft.time === t.k);
     }).join(''));
 
@@ -955,7 +990,7 @@
 
   function syncModeText() {
     if (!REMOTE_BASE) return '本地快照';
-    if (!state.remote) return '云端未连上，用本地快照';
+    if (!state.remote) return state.cached ? '上次云端缓存 · ' + timeAgo(state.meta.generatedAt) : '云端未连上，用本地快照';
     return '云端 · ' + timeAgo(new Date(lastSyncAt).toISOString());
   }
 
@@ -1032,7 +1067,7 @@
         applyFilters(true);
       } else if (q === 'sort') {
         state.sort = state.sort === 'publish' ? 'seen' : 'publish';
-        btn.textContent = state.sort === 'publish' ? '按发布时间' : '按发现时间';
+        btn.textContent = state.sort === 'publish' ? '按时间' : '按发现时间';
         applyFilters(true);
       }
     });

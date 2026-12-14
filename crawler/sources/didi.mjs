@@ -37,7 +37,8 @@ function toJob(j) {
     dept: j.deptName ?? '',
     desc: stripHtml(j.jobDuty ?? ''),
     req: stripHtml(j.jobQualification ?? ''),
-    publishTime: toISO(j.refreshTime ?? j.createTime ?? null),
+    publishTime: toISO(j.createTime ?? j.refreshTime ?? null),
+    timeKind: j.createTime ? 'publish' : 'update',
     url: `${BASE}/social/p/${j.jdId}`,
   }
 }

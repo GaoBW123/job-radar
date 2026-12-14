@@ -71,6 +71,7 @@ function toJob(j) {
     desc: stripHtml(j.description ?? ''),
     req: stripHtml(j.requirement ?? ''),
     publishTime: toISO(j.publishTime ?? j.modifyTime ?? null),
+    timeKind: j.publishTime ? 'publish' : (j.modifyTime ? 'update' : 'publish'),
     url: `${BASE}/campus/position-detail?positionId=${j.id}`,
     extra: j.batchName ?? '',
   }

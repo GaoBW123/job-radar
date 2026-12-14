@@ -54,7 +54,8 @@ function toJob(j) {
     dept: (j.department ?? []).map((d) => d?.name).filter(Boolean).join(' / '),
     desc: stripHtml(j.jobDuty ?? ''),
     req: stripHtml(j.jobRequirement ?? ''),
-    publishTime: toISO(j.refreshTime ?? j.firstPostTime ?? null),
+    publishTime: toISO(j.firstPostTime ?? j.refreshTime ?? null),
+    timeKind: j.firstPostTime ? 'publish' : 'update',
     url: `https://zhaopin.meituan.com/web/position/detail?jobUnionId=${j.jobUnionId}`,
   }
 }

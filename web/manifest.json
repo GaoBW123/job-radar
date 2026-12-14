@@ -1,50 +1,55 @@
 {
-  "@platforms": ["android", "iphone", "ipad"],
-  "id": "",
-  "name": "实习雷达",
-  "version": {
-    "name": "1.0.0",
-    "code": "100"
-  },
-  "description": "大厂日常实习技术岗位聚合，支持筛选、收藏与官网直达",
-  "launch_path": "index.html",
-  "developer": {
-    "name": "",
-    "email": "",
-    "url": ""
-  },
-  "permissions": {
-    "Storage": {
-      "description": "在本地保存收藏与筛选条件"
+    "@platforms" : [ "android", "iphone", "ipad" ],
+    "id" : "H5F188FF1",
+    "name" : "实习雷达",
+    "version" : {
+        "name" : "1.0.0",
+        "code" : "100"
     },
-    "Runtime": {
-      "description": "调用系统浏览器打开官网投递页"
+    "description" : "大厂日常实习技术岗位聚合，支持筛选、收藏与官网直达",
+    "launch_path" : "index.html",
+    "developer" : {
+        "name" : "",
+        "email" : "",
+        "url" : ""
     },
-    "Network": {
-      "description": "读取岗位数据"
-    }
-  },
-  "plus": {
-    "statusbar": {
-      "immersed": true,
-      "style": "dark",
-      "background": "#F4F5F7"
+    "permissions" : {
+        "Storage" : {
+            "description" : "在本地保存收藏与筛选条件"
+        },
+        "Runtime" : {
+            "description" : "调用系统浏览器打开官网投递页"
+        },
+        "Network" : {
+            "description" : "读取岗位数据"
+        }
     },
-    "splashscreen": {
-      "autoclose": true,
-      "waiting": true
+    "plus" : {
+        "statusbar" : {
+            "immersed" : "none",
+            "style" : "dark",
+            "background" : "#F4F5F7"
+        },
+        "splashscreen" : {
+            "autoclose" : true,
+            "waiting" : true
+        },
+        "popGesture" : "close",
+        "runmode" : "normal",
+        "distribute" : {
+            "google" : {
+                "packagename" : "com.gaobw.jobradar",
+                "permissions" : [
+                    "<uses-permission android:name=\"android.permission.INTERNET\"/>",
+                    "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\"/>"
+                ]
+            },
+            "apple" : {},
+            "ios" : {
+                "dSYMs" : false
+            }
+        }
     },
-    "popGesture": "close",
-    "runmode": "normal",
-    "distribute": {
-      "google": {
-        "packagename": "com.gaobw.jobradar",
-        "permissions": [
-          "<uses-permission android:name=\"android.permission.INTERNET\"/>",
-          "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\"/>"
-        ]
-      },
-      "apple": {}
-    }
-  }
+    "fullscreen" : false,
+    "screenOrientation" : []
 }

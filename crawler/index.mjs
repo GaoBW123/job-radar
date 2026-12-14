@@ -39,6 +39,7 @@ function toNormalized(r, src) {
     desc: truncate(r.desc, 1200),
     req: truncate(r.req, 1200),
     publishTime: r.publishTime,
+    timeKind: r.timeKind === 'update' ? 'update' : 'publish',
     firstSeenAt: firstSeen.get(id) ?? now,
     lastSeenAt: now,
     status: 'open',

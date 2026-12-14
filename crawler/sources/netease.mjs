@@ -45,6 +45,8 @@ function toJob(j) {
     desc: stripHtml(j.description ?? ''),
     req: stripHtml(j.requirement ?? ''),
     publishTime: toISO(j.updateTime ?? null),
+    // 网易接口只给了 updateTime（最近更新时间），没有原始发布时间
+    timeKind: 'update',
     url: `https://hr.163.com/job-detail.html?id=${j.id}&lang=zh`,
     sourceTech: true,
     extra: j.productName ?? '',

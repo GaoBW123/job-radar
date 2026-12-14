@@ -76,6 +76,8 @@ function toJob(j) {
     desc: stripHtml(j.description ?? ''),
     req: stripHtml(j.positionDemand ?? ''),
     publishTime: toISO(j.updateTime ?? null),
+    // 快手接口只有 updateTime
+    timeKind: 'update',
     url: `${BASE}/recruit/e/#/official/trainee/job-info/${j.id}`,
     sourceTech: true,
   }

@@ -38,15 +38,14 @@ window.APP_CONFIG = {
   REFRESH_API: '',
 
   GITHUB_TRIGGER: {
-    enabled: false,
-    owner: '',        // 例: yourname
-    repo: '',         // 例: job-radar
+    enabled: true,
+    owner: 'GaoBW123',
+    repo: 'job-radar',
     workflow: 'crawl.yml',
     ref: 'main',
-    token: '',        // fine-grained token（Actions / Variables 权限）
+    token: '',        // ← 把 github_pat_xxx 粘到这里；带 token 的版本不要 push
     pushVariable: 'PUSH_ENABLED',   // 对应仓库里的 Actions Variable 名
   },
 };
-
 
 

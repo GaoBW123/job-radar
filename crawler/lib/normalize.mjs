@@ -81,11 +81,16 @@ export function stripHtml(s = '') {
 export function toISO(v) {
   if (v === null || v === undefined || v === '') return null
   if (typeof v === 'number') return new Date(v).toISOString()
-  const s = String(v).trim()
+  const s = String(v).trim().replace(/\//g, '-')
   if (/^\d{13}$/.test(s)) return new Date(Number(s)).toISOString()
   if (/^\d{10}$/.test(s)) return new Date(Number(s) * 1000).toISOString()
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return new Date(`${s}T00:00:00+08:00`).toISOString()
-  const d = new Date(s.replace(/\//g, '-'))
+  // 国内招聘站返回的 "2026-12-14 17:51:11" 是北京时间；
+  // GitHub Actions 跑在 UTC 时区，直接 new Date() 会把它当成 UTC，整体偏 8 小时
+  if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2})?(\.\d+)?$/.test(s)) {
+    return new Date(s.replace(' ', 'T') + '+08:00').toISOString()
+  }
+  const d = new Date(s)
   return Number.isNaN(d.getTime()) ? null : d.toISOString()
 }
 

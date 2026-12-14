@@ -38,6 +38,7 @@
     "runmode": "normal",
     "distribute": {
       "google": {
+        "packagename": "com.gaobw.jobradar",
         "permissions": [
           "<uses-permission android:name=\"android.permission.INTERNET\"/>",
           "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\"/>"

@@ -31,9 +31,14 @@
  *   更安全的做法是自建一个小代理，把 token 放在服务端（见 README）。
  * ============================================================ */
 window.APP_CONFIG = {
-  REMOTE_BASE: 'https://raw.githubusercontent.com/GaoBW123/job-radar/main/web/data',
-  // 备用数据源，主地址失败时按顺序重试（可以填自己的服务器）
-  REMOTE_MIRRORS: ['https://cdn.jsdelivr.net/gh/GaoBW123/job-radar@main/web/data'],
+  // 主源用 GitHub contents API：api.github.com 在你手机网络可用，直接返回原始文件
+  // 注意未登录限 60 次/小时；App 约 10 分钟同步一次 + 手动刷新，够用
+  REMOTE_BASE: 'https://api.github.com/repos/GaoBW123/job-radar/contents/web/data',
+  // 备用数据源，主地址失败时按顺序重试
+  REMOTE_MIRRORS: [
+    'https://cdn.jsdelivr.net/gh/GaoBW123/job-radar@main/web/data',
+    'https://raw.githubusercontent.com/GaoBW123/job-radar/main/web/data',
+  ],
   AUTO_REFRESH_MINUTES: 10,
   REFRESH_API: '',
 
@@ -47,5 +52,3 @@ window.APP_CONFIG = {
     pushVariable: 'PUSH_ENABLED',   // 对应仓库里的 Actions Variable 名
   },
 };
-
-

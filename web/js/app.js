@@ -288,8 +288,12 @@
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 20000) : null;
     function done() { if (timer) { clearTimeout(timer); timer = null; } }
+    var headers = {};
+    // GitHub contents API 需要 raw 媒体类型才会直接返回文件内容，而不是 base64 包装
+    if (base.indexOf('api.github.com') !== -1) headers.Accept = 'application/vnd.github.raw';
     return fetch(base + '/' + name + '?t=' + Date.now(), {
       cache: 'no-store',
+      headers: headers,
       signal: ctrl ? ctrl.signal : undefined,
     })
       .then(function (r) {
@@ -308,8 +312,8 @@
       if (idx >= bases.length) return Promise.reject(new Error('所有数据源都不可用'));
       var base = bases[idx++];
       return Promise.all([
-        getJson(base, 'jobs.json'),
-        getJson(base, 'meta.json').catch(function () { return null; }),
+        getJson(base, 'jobs.json', 12000),
+        getJson(base, 'meta.json', 8000).catch(function () { return null; }),
       ])
         .then(function (res) {
           if (!Array.isArray(res[0]) || !res[0].length) throw new Error('数据为空');
@@ -454,9 +458,12 @@
     });
   }
 
-  // 按主源 → 备用的顺序取 meta：主源（jsDelivr）正常时不用去等 raw 的超时
+  // 轮询 meta 时先走 jsDelivr/raw，避免把 GitHub API 每小时 60 次的额度耗在轮询上；失败再试 API
   function fetchMeta() {
-    var bases = remoteBases();
+    var all = remoteBases();
+    // 轮询 meta 时先走 jsDelivr/raw，避免把 GitHub API 每小时 60 次的额度耗在频繁轮询上
+    var bases = all.filter(function (b) { return b.indexOf('api.github.com') === -1; })
+      .concat(all.filter(function (b) { return b.indexOf('api.github.com') !== -1; }));
     var i = 0;
     function next() {
       if (i >= bases.length) return Promise.reject(new Error('所有数据源都不可用'));

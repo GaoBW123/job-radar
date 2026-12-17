@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:43:38.525Z",
+  "generatedAt": "2026-12-17T08:44:28.292Z",
   "total": 313,
   "addedThisRun": 1,
   "sources": [
@@ -9,7 +9,7 @@
       "name": "美团",
       "total": 63,
       "tech": 63,
-      "ms": 2293
+      "ms": 3251
     },
     {
       "id": "netease",
@@ -17,12 +17,15 @@
       "name": "网易",
       "total": 64,
       "tech": 64,
-      "ms": 5033
+      "ms": 5155
     },
     {
       "id": "bilibili",
-      "ok": false,
-      "error": "fetch failed"
+      "ok": true,
+      "name": "哔哩哔哩",
+      "total": 87,
+      "tech": 87,
+      "ms": 4083
     },
     {
       "id": "kuaishou",
@@ -30,7 +33,7 @@
       "name": "快手",
       "total": 286,
       "tech": 286,
-      "ms": 5577
+      "ms": 8511
     },
     {
       "id": "baidu",
@@ -38,7 +41,7 @@
       "name": "百度",
       "total": 179,
       "tech": 179,
-      "ms": 5379
+      "ms": 4112
     },
     {
       "id": "xiaohongshu",
@@ -46,7 +49,7 @@
       "name": "小红书",
       "total": 88,
       "tech": 88,
-      "ms": 2833
+      "ms": 13537
     },
     {
       "id": "alibaba",
@@ -54,25 +57,25 @@
       "name": "阿里巴巴",
       "total": 322,
       "tech": 195,
-      "ms": 4754
+      "ms": 4226
     }
   ],
   "byCompany": {
     "alibaba": 69,
     "kuaishou": 64,
+    "bilibili": 34,
     "meituan": 19,
     "baidu": 22,
     "xiaohongshu": 63,
-    "bilibili": 34,
     "netease": 42
   },
   "byDirection": {
-    "algorithm": 173,
+    "algorithm": 172,
     "other": 37,
+    "data": 33,
     "backend": 17,
     "embedded": 2,
     "client": 8,
-    "data": 32,
     "media": 4,
     "test": 24,
     "security": 8,

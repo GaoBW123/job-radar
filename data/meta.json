@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-21T02:44:05.194Z",
-  "total": 321,
-  "addedThisRun": 1,
+  "generatedAt": "2026-12-21T09:46:54.613Z",
+  "total": 328,
+  "addedThisRun": 11,
   "sources": [
     {
       "id": "meituan",
@@ -9,7 +9,7 @@
       "name": "美团",
       "total": 61,
       "tech": 61,
-      "ms": 3699
+      "ms": 3133
     },
     {
       "id": "netease",
@@ -17,69 +17,66 @@
       "name": "网易",
       "total": 65,
       "tech": 65,
-      "ms": 5443
+      "ms": 4911
     },
     {
       "id": "bilibili",
-      "ok": true,
-      "name": "哔哩哔哩",
-      "total": 84,
-      "tech": 84,
-      "ms": 3668
+      "ok": false,
+      "error": "fetch failed"
     },
     {
       "id": "kuaishou",
       "ok": true,
       "name": "快手",
-      "total": 288,
-      "tech": 288,
-      "ms": 6379
+      "total": 290,
+      "tech": 290,
+      "ms": 5546
     },
     {
       "id": "baidu",
       "ok": true,
       "name": "百度",
-      "total": 181,
-      "tech": 181,
-      "ms": 4342
+      "total": 184,
+      "tech": 184,
+      "ms": 4483
     },
     {
       "id": "xiaohongshu",
       "ok": true,
       "name": "小红书",
-      "total": 86,
-      "tech": 86,
-      "ms": 3649
+      "total": 84,
+      "tech": 84,
+      "ms": 3159
     },
     {
       "id": "alibaba",
       "ok": true,
       "name": "阿里巴巴",
-      "total": 375,
-      "tech": 246,
-      "ms": 6433
+      "total": 378,
+      "tech": 248,
+      "ms": 4732
     }
   ],
   "byCompany": {
+    "kuaishou": 63,
+    "alibaba": 117,
+    "netease": 35,
     "meituan": 19,
-    "xiaohongshu": 56,
-    "kuaishou": 61,
-    "alibaba": 115,
-    "bilibili": 16,
-    "netease": 34,
-    "baidu": 20
+    "baidu": 23,
+    "xiaohongshu": 55,
+    "bilibili": 16
   },
   "byDirection": {
-    "other": 33,
-    "embedded": 2,
+    "algorithm": 188,
     "data": 32,
-    "algorithm": 180,
+    "other": 34,
+    "embedded": 2,
+    "security": 8,
     "backend": 29,
+    "frontend": 6,
     "media": 5,
     "client": 7,
-    "test": 18,
-    "security": 8,
-    "frontend": 6,
+    "test": 16,
     "sre": 1
   }
 }

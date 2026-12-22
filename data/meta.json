@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-22T08:02:51.456Z",
-  "total": 341,
-  "addedThisRun": 4,
+  "generatedAt": "2026-12-22T15:47:21.169Z",
+  "total": 349,
+  "addedThisRun": 8,
   "sources": [
     {
       "id": "meituan",
       "ok": true,
       "name": "美团",
-      "total": 63,
-      "tech": 63,
-      "ms": 2987
+      "total": 64,
+      "tech": 64,
+      "ms": 3075
     },
     {
       "id": "netease",
@@ -17,66 +17,63 @@
       "name": "网易",
       "total": 66,
       "tech": 66,
-      "ms": 5368
+      "ms": 5395
     },
     {
       "id": "bilibili",
       "ok": true,
       "name": "哔哩哔哩",
-      "total": 73,
-      "tech": 73,
-      "ms": 2763
+      "total": 75,
+      "tech": 75,
+      "ms": 8271
     },
     {
       "id": "kuaishou",
       "ok": true,
       "name": "快手",
-      "total": 291,
-      "tech": 291,
-      "ms": 5491
+      "total": 292,
+      "tech": 292,
+      "ms": 9217
     },
     {
       "id": "baidu",
       "ok": true,
       "name": "百度",
-      "total": 183,
-      "tech": 183,
-      "ms": 4766
+      "total": 185,
+      "tech": 185,
+      "ms": 4737
     },
     {
       "id": "xiaohongshu",
-      "ok": true,
-      "name": "小红书",
-      "total": 86,
-      "tech": 86,
-      "ms": 3823
+      "ok": false,
+      "error": "fetch failed"
     },
     {
       "id": "alibaba",
       "ok": true,
       "name": "阿里巴巴",
-      "total": 379,
+      "total": 380,
       "tech": 248,
-      "ms": 6078
+      "ms": 4708
     }
   ],
   "byCompany": {
-    "alibaba": 119,
+    "kuaishou": 65,
+    "bilibili": 19,
+    "alibaba": 121,
+    "meituan": 22,
     "netease": 36,
-    "meituan": 21,
-    "baidu": 26,
     "xiaohongshu": 58,
-    "kuaishou": 64,
-    "bilibili": 17
+    "baidu": 28
   },
   "byDirection": {
-    "other": 35,
-    "algorithm": 196,
+    "algorithm": 198,
+    "data": 35,
+    "other": 37,
+    "backend": 31,
     "test": 17,
     "frontend": 8,
     "embedded": 2,
-    "backend": 30,
-    "data": 32,
     "security": 8,
     "media": 5,
     "client": 7,

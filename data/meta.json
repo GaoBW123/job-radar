@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-12-24T07:18:59.710Z",
-  "total": 346,
-  "addedThisRun": 5,
+  "generatedAt": "2026-12-24T14:56:21.481Z",
+  "total": 350,
+  "addedThisRun": 8,
   "sources": [
     {
       "id": "meituan",
       "ok": true,
       "name": "美团",
-      "total": 64,
-      "tech": 64,
-      "ms": 2802
+      "total": 65,
+      "tech": 65,
+      "ms": 2949
     },
     {
       "id": "netease",
       "ok": true,
       "name": "网易",
-      "total": 67,
-      "tech": 67,
-      "ms": 5504
+      "total": 56,
+      "tech": 56,
+      "ms": 5072
     },
     {
       "id": "bilibili",
@@ -25,23 +25,23 @@
       "name": "哔哩哔哩",
       "total": 77,
       "tech": 77,
-      "ms": 11149
+      "ms": 3234
     },
     {
       "id": "kuaishou",
       "ok": true,
       "name": "快手",
-      "total": 292,
-      "tech": 292,
-      "ms": 7429
+      "total": 294,
+      "tech": 294,
+      "ms": 6541
     },
     {
       "id": "baidu",
       "ok": true,
       "name": "百度",
-      "total": 187,
-      "tech": 187,
-      "ms": 4563
+      "total": 188,
+      "tech": 188,
+      "ms": 4883
     },
     {
       "id": "xiaohongshu",
@@ -49,37 +49,37 @@
       "name": "小红书",
       "total": 85,
       "tech": 85,
-      "ms": 3110
+      "ms": 5489
     },
     {
       "id": "alibaba",
       "ok": true,
       "name": "阿里巴巴",
-      "total": 379,
+      "total": 378,
       "tech": 246,
-      "ms": 4535
+      "ms": 5352
     }
   ],
   "byCompany": {
-    "kuaishou": 65,
+    "kuaishou": 66,
+    "netease": 38,
+    "meituan": 22,
     "alibaba": 118,
-    "meituan": 21,
-    "netease": 37,
+    "baidu": 28,
     "bilibili": 21,
-    "baidu": 27,
     "xiaohongshu": 57
   },
   "byDirection": {
-    "media": 6,
-    "algorithm": 195,
+    "algorithm": 199,
+    "test": 18,
     "other": 36,
+    "media": 6,
     "frontend": 8,
     "embedded": 2,
     "security": 8,
-    "test": 16,
     "backend": 32,
-    "data": 35,
-    "client": 7,
+    "data": 34,
+    "client": 6,
     "sre": 1
   }
 }

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-27T07:43:36.464Z",
-  "total": 341,
+  "generatedAt": "2026-12-27T14:51:32.256Z",
+  "total": 338,
   "byCompany": {
+    "alibaba": 114,
     "meituan": 21,
     "kuaishou": 65,
-    "bilibili": 24,
+    "bilibili": 20,
     "netease": 37,
-    "alibaba": 113,
     "baidu": 27,
     "xiaohongshu": 54
   }

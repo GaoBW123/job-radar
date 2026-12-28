@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-12-28T02:45:50.928Z",
-  "total": 332,
-  "addedThisRun": 0,
+  "generatedAt": "2026-12-28T10:27:43.834Z",
+  "total": 336,
+  "addedThisRun": 7,
   "sources": [
     {
       "id": "meituan",
       "ok": true,
       "name": "美团",
-      "total": 62,
-      "tech": 62,
-      "ms": 3212
+      "total": 64,
+      "tech": 64,
+      "ms": 3134
     },
     {
       "id": "netease",
       "ok": true,
       "name": "网易",
-      "total": 54,
-      "tech": 54,
-      "ms": 5558
+      "total": 53,
+      "tech": 53,
+      "ms": 4770
     },
     {
       "id": "bilibili",
@@ -25,7 +25,7 @@
       "name": "哔哩哔哩",
       "total": 80,
       "tech": 80,
-      "ms": 4350
+      "ms": 3952
     },
     {
       "id": "kuaishou",
@@ -33,15 +33,15 @@
       "name": "快手",
       "total": 295,
       "tech": 295,
-      "ms": 7520
+      "ms": 5811
     },
     {
       "id": "baidu",
       "ok": true,
       "name": "百度",
-      "total": 189,
-      "tech": 189,
-      "ms": 5235
+      "total": 190,
+      "tech": 190,
+      "ms": 4052
     },
     {
       "id": "xiaohongshu",
@@ -49,34 +49,35 @@
       "name": "小红书",
       "total": 83,
       "tech": 83,
-      "ms": 3469
+      "ms": 3634
     },
     {
       "id": "alibaba",
       "ok": true,
       "name": "阿里巴巴",
-      "total": 374,
-      "tech": 242,
-      "ms": 4422
+      "total": 376,
+      "tech": 243,
+      "ms": 4878
     }
   ],
   "byCompany": {
     "kuaishou": 65,
-    "meituan": 19,
-    "alibaba": 111,
-    "bilibili": 20,
-    "netease": 36,
-    "baidu": 27,
-    "xiaohongshu": 54
+    "netease": 35,
+    "alibaba": 112,
+    "meituan": 21,
+    "baidu": 28,
+    "xiaohongshu": 55,
+    "bilibili": 20
   },
   "byDirection": {
-    "backend": 29,
-    "other": 33,
     "algorithm": 192,
-    "embedded": 1,
-    "frontend": 7,
-    "test": 17,
     "data": 35,
+    "test": 18,
+    "other": 34,
+    "backend": 29,
+    "frontend": 8,
+    "sre": 1,
+    "embedded": 1,
     "media": 6,
     "security": 7,
     "client": 5

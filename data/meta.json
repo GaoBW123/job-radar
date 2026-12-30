@@ -1,47 +1,47 @@
 {
-  "generatedAt": "2026-12-30T00:49:21.752Z",
-  "total": 339,
-  "addedThisRun": 0,
+  "generatedAt": "2026-12-30T07:24:32.257Z",
+  "total": 360,
+  "addedThisRun": 26,
   "sources": [
     {
       "id": "meituan",
       "ok": true,
       "name": "美团",
-      "total": 63,
-      "tech": 63,
-      "ms": 3244
+      "total": 62,
+      "tech": 62,
+      "ms": 2964
     },
     {
       "id": "netease",
       "ok": true,
       "name": "网易",
-      "total": 55,
-      "tech": 55,
-      "ms": 5145
+      "total": 54,
+      "tech": 54,
+      "ms": 4871
     },
     {
       "id": "bilibili",
       "ok": true,
       "name": "哔哩哔哩",
-      "total": 80,
-      "tech": 80,
-      "ms": 2653
+      "total": 81,
+      "tech": 81,
+      "ms": 3791
     },
     {
       "id": "kuaishou",
       "ok": true,
       "name": "快手",
-      "total": 294,
-      "tech": 294,
-      "ms": 5895
+      "total": 295,
+      "tech": 295,
+      "ms": 7221
     },
     {
       "id": "baidu",
       "ok": true,
       "name": "百度",
-      "total": 189,
-      "tech": 189,
-      "ms": 4019
+      "total": 190,
+      "tech": 190,
+      "ms": 4814
     },
     {
       "id": "xiaohongshu",
@@ -49,36 +49,36 @@
       "name": "小红书",
       "total": 81,
       "tech": 81,
-      "ms": 2958
+      "ms": 6652
     },
     {
       "id": "alibaba",
       "ok": true,
       "name": "阿里巴巴",
-      "total": 369,
-      "tech": 239,
-      "ms": 4337
+      "total": 383,
+      "tech": 254,
+      "ms": 4010
     }
   ],
   "byCompany": {
-    "netease": 38,
-    "alibaba": 113,
     "kuaishou": 65,
-    "meituan": 18,
-    "baidu": 29,
-    "xiaohongshu": 56,
-    "bilibili": 20
+    "netease": 43,
+    "bilibili": 21,
+    "alibaba": 128,
+    "meituan": 17,
+    "baidu": 30,
+    "xiaohongshu": 56
   },
   "byDirection": {
-    "other": 35,
-    "frontend": 9,
-    "algorithm": 195,
-    "test": 18,
-    "data": 34,
-    "client": 5,
+    "algorithm": 213,
+    "test": 19,
+    "other": 37,
     "backend": 28,
+    "embedded": 2,
+    "frontend": 9,
+    "data": 34,
+    "client": 4,
     "sre": 1,
-    "embedded": 1,
     "media": 6,
     "security": 7
   }

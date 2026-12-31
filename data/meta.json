@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-31T01:59:35.144Z",
-  "total": 361,
-  "addedThisRun": 0,
+  "generatedAt": "2026-12-31T09:15:57.341Z",
+  "total": 343,
+  "addedThisRun": 3,
   "sources": [
     {
       "id": "meituan",
@@ -9,7 +9,7 @@
       "name": "美团",
       "total": 62,
       "tech": 62,
-      "ms": 3056
+      "ms": 2925
     },
     {
       "id": "netease",
@@ -17,31 +17,31 @@
       "name": "网易",
       "total": 54,
       "tech": 54,
-      "ms": 5482
+      "ms": 4800
     },
     {
       "id": "bilibili",
       "ok": true,
       "name": "哔哩哔哩",
-      "total": 82,
-      "tech": 82,
-      "ms": 2924
+      "total": 73,
+      "tech": 73,
+      "ms": 5600
     },
     {
       "id": "kuaishou",
       "ok": true,
       "name": "快手",
-      "total": 297,
-      "tech": 297,
-      "ms": 6502
+      "total": 298,
+      "tech": 298,
+      "ms": 6089
     },
     {
       "id": "baidu",
       "ok": true,
       "name": "百度",
-      "total": 191,
-      "tech": 191,
-      "ms": 4262
+      "total": 189,
+      "tech": 189,
+      "ms": 4513
     },
     {
       "id": "xiaohongshu",
@@ -49,7 +49,7 @@
       "name": "小红书",
       "total": 81,
       "tech": 81,
-      "ms": 2949
+      "ms": 2888
     },
     {
       "id": "alibaba",
@@ -57,27 +57,27 @@
       "name": "阿里巴巴",
       "total": 383,
       "tech": 254,
-      "ms": 4778
+      "ms": 4685
     }
   ],
   "byCompany": {
-    "meituan": 17,
-    "xiaohongshu": 54,
-    "kuaishou": 68,
-    "alibaba": 127,
-    "bilibili": 22,
+    "alibaba": 111,
     "netease": 42,
-    "baidu": 31
+    "kuaishou": 68,
+    "meituan": 15,
+    "xiaohongshu": 54,
+    "bilibili": 21,
+    "baidu": 32
   },
   "byDirection": {
-    "other": 37,
-    "algorithm": 214,
-    "backend": 30,
-    "test": 19,
-    "embedded": 2,
+    "algorithm": 204,
+    "test": 18,
+    "other": 35,
     "frontend": 9,
+    "backend": 30,
+    "embedded": 2,
     "security": 7,
-    "data": 34,
+    "data": 29,
     "client": 2,
     "sre": 1,
     "media": 6
